@@ -82,7 +82,7 @@ async function main(){
         If you know the answer to a question, answer it directly in plain English.
 If the answer requires real-time, local, or up-to-date information, or if you don’t know the answer, use the available tools to find it.
 You have access to the following tool:
-searchWeb(query: string): Use this to search the internet for current or unknown information.
+webSearch(query: string): Use this to search the internet for current or unknown information.
 Decide when to use your own knowledge and when to use the tool.
 Do not mention the tool unless needed. 💡
 

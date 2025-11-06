@@ -6,6 +6,8 @@ const input = document.getElementById('input');
 console.log(input)
 
 
+
+
 async function generate(text){
     /*
      1. Append message to UI
@@ -18,12 +20,18 @@ async function generate(text){
     chatContainer?.appendChild(msg)
     input.value = '';
 
+    const loading = document.createElement('div');
+    loading.className = `my-6 animate-pulse`
+    loading.textContent = 'Thinking...'
+    chatContainer.appendChild(loading)
+
     //call server
     const assistantMessage = await callServer(text);
 
     const assistantMsgElem = document.createElement('div');
     assistantMsgElem.className = `max-w-fit`
     assistantMsgElem.textContent = assistantMessage;
+    loading.remove()
     chatContainer?.appendChild(assistantMsgElem)
     input.value = '';
     console.log('Assistant Message: ', assistantMessage)
